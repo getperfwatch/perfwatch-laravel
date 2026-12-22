@@ -1,0 +1,4 @@
+{
+    "compilerOptions": { "strict": true, "noEmit": true, "jsx": "react-jsx", "module": "ESNext", "moduleResolution": "bundler", "target": "ESNext", "skipLibCheck": true, "types": [], "lib": ["ESNext", "DOM"] },
+    "include": ["../resources/js/react", "./css.d.ts"]
+}

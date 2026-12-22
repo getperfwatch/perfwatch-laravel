@@ -1,0 +1,11 @@
+<div class="pw pw-theme-{{ $theme }} pw-stack">
+    @if ($page === null)
+        @include('perfwatch::components.denied')
+    @else
+        @include('perfwatch::styles')
+        <div class="pw-form">
+            @include('perfwatch::parts.select', ['label' => 'Period', 'name' => 'range', 'options' => $page['ranges'], 'value' => $page['range'], 'live' => true])
+        </div>
+        <div class="pw-stack" wire:loading.class="pw-busy">@include('perfwatch::parts.sites', ['live' => true])</div>
+    @endif
+</div>

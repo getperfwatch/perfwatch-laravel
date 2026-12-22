@@ -1,0 +1,79 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: PHP ${{ matrix.php }}, ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.2', name: 'Laravel 12, Livewire 3, Filament 4, Inertia 2', with: 'laravel/framework:^12 livewire/livewire:^3.6.4 filament/filament:^4 inertiajs/inertia-laravel:^2' }
+          - { php: '8.2', name: 'Laravel 12, Livewire 4, Filament 5, Inertia 3', with: 'laravel/framework:^12 livewire/livewire:^4 filament/filament:^5 inertiajs/inertia-laravel:^3' }
+          - { php: '8.3', name: 'Laravel 13, newest of everything', with: 'laravel/framework:^13' }
+          - { php: '8.4', name: 'Laravel 13, newest of everything', with: 'laravel/framework:^13' }
+          # Composer won't install Laravel 11 any more, because of its published security problems. Only allowed here.
+          - { php: '8.2', name: 'Laravel 11', with: 'laravel/framework:^11.35 livewire/livewire:^3.6.4 filament/filament:^4 inertiajs/inertia-laravel:^2', flags: '--no-security-blocking' }
+          - { php: '8.2', name: 'lowest versions', with: 'orchestra/testbench:^9.6 livewire/livewire:^3.6.4 filament/filament:^4.1 inertiajs/inertia-laravel:^2.0', flags: '--prefer-lowest --no-security-blocking' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', extensions: intl, coverage: none, tools: 'composer:v2' }
+      - run: composer require --dev --no-update --no-interaction ${{ matrix.with }}
+      - run: composer update --prefer-dist --prefer-stable --no-interaction ${{ matrix.flags }}
+      - run: vendor/bin/phpunit
+
+  checks:
+    name: Code style, types and generated files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', extensions: intl, coverage: none, tools: 'composer:v2' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: composer update --prefer-dist --no-interaction
+      - run: composer validate --strict
+      - run: composer lint
+      - run: composer analyse
+      - run: npm ci
+      - run: npm run types
+      - run: npm run check:jsx
+
+  frontend:
+    name: Build in a new ${{ matrix.kit }} app
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        kit: [react, vue]
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, path: package }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', extensions: intl, coverage: none, tools: 'composer:v2' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: composer create-project --prefer-dist --no-interaction laravel/${{ matrix.kit }}-starter-kit app
+      - name: Install the package from this checkout
+        working-directory: app
+        run: |
+          composer config repositories.perfwatch path ../package
+          composer require --no-interaction "getperfwatch/laravel:*@dev"
+          php artisan perfwatch:install
+      - run: npm install --no-audit --no-fund && npm run build
+        working-directory: app

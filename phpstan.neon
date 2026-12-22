@@ -1,0 +1,10 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+parameters:
+    level: 6
+    # The oldest PHP allowed.
+    phpVersion: 80200
+    paths: [src]
+    ignoreErrors:
+        # Larastan can't see a package's own views.
+        - '#Parameter \#1 \$view of function view expects view-string\|null#'

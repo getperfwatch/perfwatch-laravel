@@ -1,0 +1,76 @@
+/* PerfWatch figures. Everything is under .pw, so it can't touch the rest of your app. */
+.pw {
+  --pw-text: #18181b; --pw-muted: #5f5f6b; --pw-card: #fff; --pw-line: #e4e4e7; --pw-field: #85858f;
+  --pw-brand: #2f5fd0; --pw-good: #00777a; --pw-ni: #9a5b00; --pw-poor: #c42b4e;
+  color: var(--pw-text); font-size: 0.9375rem; line-height: 1.5; text-align: left;
+}
+.dark .pw.pw-theme-class, .pw.pw-theme-dark {
+  --pw-text: #fafafa; --pw-muted: #a9a9b4; --pw-card: #18181b; --pw-line: #34343a; --pw-field: #7c7c88;
+  --pw-brand: #86a8ff; --pw-good: #35c6d4; --pw-ni: #f0a43a; --pw-poor: #ff6b8a;
+}
+@media (prefers-color-scheme: dark) {
+  .pw.pw-theme-auto {
+    --pw-text: #fafafa; --pw-muted: #a9a9b4; --pw-card: #18181b; --pw-line: #34343a; --pw-field: #7c7c88;
+    --pw-brand: #86a8ff; --pw-good: #35c6d4; --pw-ni: #f0a43a; --pw-poor: #ff6b8a;
+  }
+}
+.pw *, .pw *::before { box-sizing: border-box; }
+.pw h1, .pw h2, .pw h3, .pw p, .pw ul, .pw dl, .pw dd { margin: 0; padding: 0; }
+.pw h1 { font-size: 1.5rem; font-weight: 650; line-height: 1.25; }
+.pw h2 { font-size: 1.0625rem; font-weight: 600; }
+.pw h3 { font-size: 1rem; font-weight: 600; }
+.pw ul { list-style: none; }
+.pw a { color: var(--pw-brand); text-decoration: underline; text-underline-offset: 2px; }
+.pw a:focus-visible, .pw button:focus-visible, .pw select:focus-visible, .pw .pw-scroll:focus-visible { outline: 2px solid var(--pw-brand); outline-offset: 2px; }
+.pw-stack { display: grid; gap: 1.25rem; }
+.pw-stack > * { min-width: 0; }
+.pw-head { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: end; justify-content: space-between; }
+.pw-muted { color: var(--pw-muted); font-size: 0.875rem; }
+.pw-break { overflow-wrap: anywhere; }
+.pw-form { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; }
+.pw-form label { display: grid; gap: 0.25rem; font-size: 0.8125rem; color: var(--pw-muted); }
+.pw select, .pw .pw-button {
+  font: inherit; font-size: 0.875rem; min-height: 2.25rem; padding: 0.25rem 0.75rem; border-radius: 0.5rem;
+  border: 1px solid var(--pw-field); background: var(--pw-card); color: var(--pw-text); cursor: pointer;
+}
+.pw select { appearance: auto; padding-right: 0.5rem; }
+.pw-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.pw-card { background: var(--pw-card); border: 1px solid var(--pw-line); border-radius: 0.75rem; padding: 1rem; display: grid; gap: 0.75rem; align-content: start; min-width: 0; }
+.pw-top { display: flex; gap: 0.75rem; justify-content: space-between; align-items: start; }
+.pw-metrics { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); }
+.pw-tiles { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+.pw dt { font-size: 0.8125rem; color: var(--pw-muted); }
+.pw-value { font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pw-tile { display: grid; align-content: start; gap: 0.125rem; text-align: left; font: inherit; color: inherit; background: var(--pw-card); border: 1px solid var(--pw-line); border-radius: 0.75rem; padding: 0.75rem 1rem; width: 100%; }
+.pw a.pw-tile { color: inherit; text-decoration: none; }
+.pw button.pw-tile { cursor: pointer; }
+.pw-tile .pw-rating, .pw-card dd .pw-rating { white-space: normal; }
+.pw-tile > * { min-width: 0; }
+.pw-tile:hover { border-color: var(--pw-field); }
+.pw-tile[aria-current="true"] { border-color: var(--pw-brand); box-shadow: inset 0 0 0 1px var(--pw-brand); }
+/* Each rating has its own shape too, so it never depends on colour alone. */
+.pw-rating { display: inline-flex; gap: 0.375rem; align-items: center; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+.pw-rating::before { content: "–"; font-size: 0.75em; }
+.pw-good, .pw-passed, .pw-up, .pw-better { color: var(--pw-good); }
+.pw-needs_improvement { color: var(--pw-ni); }
+.pw-poor, .pw-failed, .pw-down, .pw-worse { color: var(--pw-poor); }
+.pw-good::before, .pw-passed::before, .pw-up::before, .pw-better::before { content: "●"; }
+.pw-needs_improvement::before { content: "■"; }
+.pw-poor::before, .pw-failed::before, .pw-down::before, .pw-worse::before { content: "▲"; }
+.pw-note { border: 1px solid var(--pw-line); border-left: 4px solid var(--pw-ni); border-radius: 0.5rem; padding: 0.625rem 0.875rem; background: var(--pw-card); }
+.pw-list { display: grid; gap: 0.75rem; }
+.pw-scroll { overflow-x: auto; }
+.pw table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.pw th, .pw td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--pw-line); vertical-align: top; }
+.pw th { font-weight: 500; color: var(--pw-muted); }
+.pw td.pw-number, .pw th.pw-number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pw-chart { display: block; width: 100%; height: auto; }
+.pw-chart path { fill: none; stroke: var(--pw-brand); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pw-chart circle { fill: var(--pw-brand); }
+.pw-chart line { stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.pw-line-good { stroke: var(--pw-good); }
+.pw-line-poor { stroke: var(--pw-poor); }
+.pw-axis { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.8125rem; color: var(--pw-muted); }
+.pw-busy { opacity: 0.6; }
+.pw-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.pw-page { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }

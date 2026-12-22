@@ -1,0 +1,48 @@
+{
+    "name": "getperfwatch/laravel",
+    "description": "Show PerfWatch web performance figures in your own Laravel app, with Blade, Livewire, Inertia (React or Vue) or Filament.",
+    "keywords": ["laravel", "perfwatch", "core web vitals", "performance", "monitoring", "livewire", "inertia", "filament"],
+    "license": "MIT",
+    "authors": [{ "name": "Ben Wake" }],
+    "require": {
+        "php": "^8.2",
+        "illuminate/cache": "^11.35|^12.0|^13.0",
+        "illuminate/console": "^11.35|^12.0|^13.0",
+        "illuminate/contracts": "^11.35|^12.0|^13.0",
+        "illuminate/http": "^11.35|^12.0|^13.0",
+        "illuminate/routing": "^11.35|^12.0|^13.0",
+        "illuminate/support": "^11.35|^12.0|^13.0",
+        "illuminate/view": "^11.35|^12.0|^13.0"
+    },
+    "require-dev": {
+        "filament/filament": "^4.1|^5.0",
+        "inertiajs/inertia-laravel": "^2.0|^3.0",
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "livewire/livewire": "^3.6.4|^4.0",
+        "opis/json-schema": "^2.3",
+        "orchestra/testbench": "^9.6|^10.0|^11.0",
+        "phpunit/phpunit": "^11.0|^12.0|^13.0"
+    },
+    "suggest": {
+        "livewire/livewire": "To use the Livewire components (3.6.4 or newer).",
+        "inertiajs/inertia-laravel": "To use the React or Vue pages (2.0 or newer).",
+        "filament/filament": "To use the Filament pages and widget (4.1 or newer)."
+    },
+    "conflict": {
+        "filament/filament": "<4.1",
+        "inertiajs/inertia-laravel": "<2.0",
+        "livewire/livewire": "<3.6.4"
+    },
+    "autoload": { "psr-4": { "PerfWatch\\Laravel\\": "src/" } },
+    "autoload-dev": { "psr-4": { "PerfWatch\\Laravel\\Tests\\": "tests/" } },
+    "extra": {
+        "laravel": {
+            "providers": ["PerfWatch\\Laravel\\PerfWatchServiceProvider"],
+            "aliases": { "PerfWatch": "PerfWatch\\Laravel\\Facades\\PerfWatch" }
+        }
+    },
+    "scripts": { "test": "phpunit", "lint": "pint --test", "analyse": "phpstan analyse --memory-limit=1G" },
+    "config": { "sort-packages": true },
+    "minimum-stability": "stable"
+}

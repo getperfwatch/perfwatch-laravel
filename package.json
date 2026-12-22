@@ -1,0 +1,17 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build:jsx": "node tools/build-jsx.mjs",
+        "check:jsx": "node tools/build-jsx.mjs --check",
+        "types": "tsc -p tools/tsconfig.json"
+    },
+    "devDependencies": {
+        "@inertiajs/react": "^3.0.0",
+        "@types/react": "^19.0.0",
+        "prettier": "^3.0.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "typescript": "^5.9.0"
+    }
+}
