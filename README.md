@@ -15,7 +15,7 @@ More: [frontends](docs/frontends.md) · [PHP client](docs/client.md) · [securit
 
 ## What you need
 
-- PerfWatch 1.9.0 or later. Links to monthly reports need 1.9.1.
+- PerfWatch 1.9.0 or later. Links to monthly reports need 1.9.1. In a monthly report's figures from the client, `cwv_assessment` and `device` need 1.9.2.
 - PHP 8.2 or newer, and Laravel 11.35, 12 or 13.
 - For ready-made pages in something other than Blade, one of: Livewire 3.6.4 or 4, Inertia 2 or 3 with React or Vue, Filament 4.1 or 5. The package doesn't install these for you.
 

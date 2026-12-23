@@ -199,7 +199,8 @@ final class FakeFigures
     {
         return [
             'site' => $site, 'month' => $month, 'month_label' => gmdate('F Y', (int) strtotime($month.'-01 UTC')), 'highlights' => ['LCP got 4% faster.'],
-            'core_web_vitals_mobile' => ['metrics' => ['lcp' => 'good', 'inp' => 'good', 'cls' => 'good'], 'passed' => true, 'known' => true],
+            'core_web_vitals_mobile' => ['metrics' => ['lcp' => 'good', 'inp' => 'good', 'cls' => 'good'],
+                'cwv_assessment' => 'passed', 'device' => 'mobile', 'passed' => true, 'known' => true],
             'page_views' => 50000, 'page_views_month_before' => 48000, 'page_views_by_device' => ['mobile' => 32000, 'desktop' => 18000],
             'metrics' => (object) [], 'busiest_pages' => [], 'releases' => [], 'staging_checks' => ['total' => 0, 'passed' => 0, 'failed' => 0],
             'accessibility' => null, 'lab_budgets_missed' => 0, 'top_lab_fixes' => [], 'uptime' => null, 'dashboard_url' => self::reportLink($site['id'], $month),
