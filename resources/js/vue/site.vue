@@ -21,6 +21,7 @@ const metricName = computed(() => props.page.metric.toUpperCase());
 const chart = computed(() => props.page.detail?.chart ?? null);
 const rows = computed(() => props.page.detail?.rows ?? []);
 const releases = computed(() => props.page.releases?.rows ?? []);
+const reports = computed(() => props.page.reports?.rows ?? []);
 
 const choose = (change) => show(props.url, { range: props.page.range, metric: props.page.metric, device: props.page.device, ...change });
 </script>
@@ -124,6 +125,18 @@ const choose = (change) => show(props.url, { range: props.page.range, metric: pr
                             <span class="pw-muted">{{ release.at }}</span>
                         </li>
                     </ul>
+                </section>
+                <section v-if="page.reports?.error || reports.length > 0" class="pw-card">
+                    <h2>Monthly reports</h2>
+                    <p v-if="page.reports?.error" class="pw-note" role="status">{{ page.reports.error.message }}</p>
+                    <template v-else>
+                        <p class="pw-muted">These open in PerfWatch, so you need a login there.</p>
+                        <ul class="pw-tiles">
+                            <li v-for="report in reports" :key="report.url">
+                                <a :href="report.url" target="_blank" rel="noopener noreferrer">{{ report.label }}</a>
+                            </li>
+                        </ul>
+                    </template>
                 </section>
                 <Updated :stale="page.stale" :updated="page.updated" />
             </template>

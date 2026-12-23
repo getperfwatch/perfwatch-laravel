@@ -112,7 +112,7 @@ final class Client
         return $this->get("/sites/{$site}/conversions", $params);
     }
 
-    /** The months that have a report. */
+    /** The months that have a report. From PerfWatch 1.9.1, each has a link to it for people with a PerfWatch login. */
     public function reports(int $site): Result
     {
         return $this->get("/sites/{$site}/reports");

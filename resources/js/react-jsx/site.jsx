@@ -50,6 +50,7 @@ export default function Site({ page, theme, url, sites_url }) {
     const name = page.name || 'Website performance';
     const choose = (change) => show(url, { range: page.range, metric: page.metric, device: page.device, ...change });
     const releases = page.releases?.rows ?? [];
+    const reports = page.reports?.rows ?? [];
     return (
         <Shell theme={theme}>
             <Head title={name} />
@@ -123,6 +124,27 @@ export default function Site({ page, theme, url, sites_url }) {
                                     </li>
                                 ))}
                             </ul>
+                        </section>
+                    )}
+                    {(page.reports?.error || reports.length > 0) && (
+                        <section className="pw-card">
+                            <h2>Monthly reports</h2>
+                            {page.reports?.error ? (
+                                <Problem error={page.reports.error} />
+                            ) : (
+                                <>
+                                    <p className="pw-muted">These open in PerfWatch, so you need a login there.</p>
+                                    <ul className="pw-tiles">
+                                        {reports.map((report) => (
+                                            <li key={report.url}>
+                                                <a href={report.url} target="_blank" rel="noopener noreferrer">
+                                                    {report.label}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </>
+                            )}
                         </section>
                     )}
                     <Updated stale={page.stale} updated={page.updated} />

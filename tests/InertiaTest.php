@@ -34,6 +34,7 @@ class InertiaTest extends TestCase
         $this->assertSame('perfwatch/site', $site['component']);
         $this->assertSame('inp', $site['props']['page']['metric']);
         $this->assertNotEmpty($site['props']['page']['detail']['chart']['path']);
+        $this->assertSame(['label' => 'November 2026', 'url' => 'https://perfwatch.example.com/sites/2-globex-store/report?month=2026-11'], $site['props']['page']['reports']['rows'][0]);
     }
 
     public function test_the_first_visit_carries_hostile_text_safely(): void

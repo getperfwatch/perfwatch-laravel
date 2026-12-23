@@ -70,6 +70,8 @@ class DocsTest extends TestCase
         $this->assertSame('poor', $site->get('metrics.lcp.rating'));
         $this->assertSame('lcp', PerfWatch::metric(2, 'lcp', ['range' => '28d', 'by' => 'page_type'])['metric']);
 
+        $this->assertSame('https://perfwatch.example.com/sites/2-globex-store/report?month=2026-11', PerfWatch::reports(2)->get('months.0.dashboard_url'));
+
         $fake->assertRequested('/sites/2', fn (array $query, string $server) => $query['range'] === '28d');
         $fake->assertNotRequested('/sites/*/conversions');
     }

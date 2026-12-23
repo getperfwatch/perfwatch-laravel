@@ -72,6 +72,27 @@ class DataTest extends TestCase
         $this->assertStringNotContainsString('Secret detail', json_encode($page));
     }
 
+    public function test_reports_without_a_safe_link_are_left_out(): void
+    {
+        $this->allowed();
+        $month = fn (array $more = []) => ['month' => '2026-11', 'label' => 'November 2026'] + $more;
+
+        // PerfWatch 1.9.0 has the months but no links.
+        PerfWatch::fake(['/sites/1/reports' => ['months' => [$month(), $month(['dashboard_url' => 'javascript:alert(1)'])]]]);
+        $this->assertSame(['error' => null, 'rows' => []], $this->pages()->site('main', 1)['reports']);
+        $this->get('/perfwatch/main/1')->assertOk()->assertDontSee('Monthly reports');
+
+        PerfWatch::fake(['/sites/1/reports' => ['months' => array_fill(0, 24, $month(['dashboard_url' => 'https://a.example/r']))]]);
+        $this->assertCount(12, $this->pages()->site('main', 1)['reports']['rows']);
+    }
+
+    public function test_reports_that_cant_be_read_leave_the_rest(): void
+    {
+        PerfWatch::fake(['/sites/1/reports' => new PerfWatchException('server_error', 'Secret detail')]);
+        $this->allowed()->get('/perfwatch/main/1')->assertOk()
+            ->assertSee('Acme Shop')->assertSee('2.3.0')->assertSee('Monthly reports')->assertDontSee('Secret detail');
+    }
+
     public function test_several_servers_fail_separately(): void
     {
         config(['perfwatch.servers.second' => ['label' => 'Second', 'url' => null, 'token' => null]]);
@@ -99,7 +120,7 @@ class DataTest extends TestCase
     {
         $this->allowed();
         $answers = [];
-        foreach (['/sites', '/sites/1', '/sites/1/metrics/lcp', '/sites/1/releases'] as $path) {
+        foreach (['/sites', '/sites/1', '/sites/1/metrics/lcp', '/sites/1/releases', '/sites/1/reports'] as $path) {
             $answers[$path] = FakeFigures::for($path, ['by' => 'page_type', 'range' => '28d']);
         }
         foreach ($answers as $path => $answer) {

@@ -69,5 +69,20 @@
             @endif
         </section>
     @endif
+    @if ($page['reports']['error'] || $page['reports']['rows'] !== [])
+        <section class="pw-card">
+            <h2>Monthly reports</h2>
+            @if ($page['reports']['error'])
+                @include('perfwatch::parts.error', ['error' => $page['reports']['error']])
+            @else
+                <p class="pw-muted">These open in PerfWatch, so you need a login there.</p>
+                <ul class="pw-tiles">
+                    @foreach ($page['reports']['rows'] as $report)
+                        <li><a href="{{ $report['url'] }}" target="_blank" rel="noopener noreferrer">{{ $report['label'] }}</a></li>
+                    @endforeach
+                </ul>
+            @endif
+        </section>
+    @endif
     @include('perfwatch::parts.updated', ['stale' => $page['stale'], 'updated' => $page['updated']])
 @endif

@@ -28,7 +28,7 @@ final class FakeFigures
         $range = (string) ($query['range'] ?? '7d');
 
         if ($path === '/') {
-            return ['api' => 'v1', 'perfwatch_version' => '1.9.0', 'token' => [
+            return ['api' => 'v1', 'perfwatch_version' => '1.9.1', 'token' => [
                 'name' => 'Test', 'expires_at' => gmdate('c', time() + 86400 * 90), 'rate_limit_per_minute' => 120,
                 'all_sites' => false, 'sites' => 2, 'conversions' => true,
             ]];
@@ -75,7 +75,10 @@ final class FakeFigures
                 'values' => [['currency' => 'GBP', 'value' => 7450.5, 'conversions' => 150]], 'names' => [['name' => 'purchase', 'count' => 150]],
                 'dashboard_url' => self::link($id, 'conversions'),
             ],
-            'reports' => ['site' => $site, 'months' => [['month' => '2026-11', 'label' => 'November 2026']]],
+            'reports' => ['site' => $site, 'months' => [
+                ['month' => '2026-11', 'label' => 'November 2026', 'dashboard_url' => self::reportLink($id, '2026-11')],
+                ['month' => '2026-10', 'label' => 'October 2026', 'dashboard_url' => self::reportLink($id, '2026-10')],
+            ]],
             default => null,
         };
     }
@@ -199,7 +202,7 @@ final class FakeFigures
             'core_web_vitals_mobile' => ['metrics' => ['lcp' => 'good', 'inp' => 'good', 'cls' => 'good'], 'passed' => true, 'known' => true],
             'page_views' => 50000, 'page_views_month_before' => 48000, 'page_views_by_device' => ['mobile' => 32000, 'desktop' => 18000],
             'metrics' => (object) [], 'busiest_pages' => [], 'releases' => [], 'staging_checks' => ['total' => 0, 'passed' => 0, 'failed' => 0],
-            'accessibility' => null, 'lab_budgets_missed' => 0, 'top_lab_fixes' => [], 'uptime' => null, 'dashboard_url' => self::link($site['id'], 'reports'),
+            'accessibility' => null, 'lab_budgets_missed' => 0, 'top_lab_fixes' => [], 'uptime' => null, 'dashboard_url' => self::reportLink($site['id'], $month),
         ];
     }
 
@@ -216,6 +219,11 @@ final class FakeFigures
     private static function link(int $id, string $page = ''): string
     {
         return rtrim(self::BASE."/sites/{$id}/{$page}", '/');
+    }
+
+    private static function reportLink(int $id, string $month): string
+    {
+        return self::BASE."/sites/{$id}-".str_replace(' ', '-', strtolower(self::name($id)))."/report?month={$month}";
     }
 
     private static function ago(int $days): string

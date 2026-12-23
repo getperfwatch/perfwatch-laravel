@@ -15,7 +15,7 @@ More: [frontends](docs/frontends.md) · [PHP client](docs/client.md) · [securit
 
 ## What you need
 
-- A PerfWatch install that has **API access** in its admin menu.
+- PerfWatch 1.9.0 or later. Links to monthly reports need 1.9.1.
 - PHP 8.2 or newer, and Laravel 11.35, 12 or 13.
 - For ready-made pages in something other than Blade, one of: Livewire 3.6.4 or 4, Inertia 2 or 3 with React or Vue, Filament 4.1 or 5. The package doesn't install these for you.
 
@@ -93,7 +93,7 @@ Both gates cover the pages, the components and the Filament widget. A site someo
 | `filament` | Pages, and a dashboard widget if you want one, in your Filament panel |
 | `none` | No pages. The components and the PHP client still work |
 
-They all show the same figures: every site with its Core Web Vitals, lab score, uptime and accessibility grade, and for each site a chart, a table by page type, checks, insights and releases. [Set up each one](docs/frontends.md).
+They all show the same figures: every site with its Core Web Vitals, lab score, uptime and accessibility grade, and for each site a chart, a table by page type, checks, insights, releases and links to its monthly reports. The report links open in PerfWatch, so they need a login there. [Set up each one](docs/frontends.md).
 
 ## Put figures on your own pages
 

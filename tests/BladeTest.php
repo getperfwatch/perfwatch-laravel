@@ -25,6 +25,7 @@ class BladeTest extends TestCase
             ->assertSee('Globex Store')->assertSee('CLS over time')->assertSee('Product page')->assertSee('12.5% worse than before')
             ->assertSee('The basket page is over its lab budget')->assertSee('Product pages load slowly on mobile')
             ->assertSee('2.3.0')->assertSee('Slower')->assertSee('1 more left out')->assertSee('role="img"', false)
+            ->assertSeeInOrder(['Monthly reports', 'href="https://perfwatch.example.com/sites/2-globex-store/report?month=2026-11" target="_blank" rel="noopener noreferrer">November 2026<', 'October 2026'], false)
             ->assertSee('metric=lcp&amp;range=7d&amp;device=mobile', false)
             ->assertSee('href="https://perfwatch.example.com/sites/2" target="_blank" rel="noopener noreferrer"', false);
         $fake->assertRequested('/sites/2/metrics/cls', fn ($q) => $q === ['by' => 'page_type', 'device' => 'mobile', 'range' => '7d']);
@@ -33,7 +34,7 @@ class BladeTest extends TestCase
     public function test_hostile_text_is_shown_as_text(): void
     {
         $answers = [];
-        foreach (['/sites', '/sites/2', '/sites/2/metrics/lcp', '/sites/2/releases'] as $path) {
+        foreach (['/sites', '/sites/2', '/sites/2/metrics/lcp', '/sites/2/releases', '/sites/2/reports'] as $path) {
             $answers[$path] = self::poison(FakeFigures::for($path, ['by' => 'page_type']));
         }
         PerfWatch::fake($answers);
@@ -49,7 +50,7 @@ class BladeTest extends TestCase
     public function test_hostile_links_are_dropped(): void
     {
         $answers = [];
-        foreach (['/sites', '/sites/2', '/sites/2/metrics/lcp', '/sites/2/releases'] as $path) {
+        foreach (['/sites', '/sites/2', '/sites/2/metrics/lcp', '/sites/2/releases', '/sites/2/reports'] as $path) {
             $answers[$path] = self::poison(FakeFigures::for($path, ['by' => 'page_type']), 'javascript:alert(1)');
         }
         PerfWatch::fake($answers);

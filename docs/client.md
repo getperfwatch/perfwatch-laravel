@@ -22,11 +22,25 @@ Gate::authorize('viewPerfWatch');
 | `releases($site, $params)` | Releases, and whether each made the site faster or slower |
 | `notices($site)` | What needs attention now |
 | `conversions($site, $params)` | Conversion rate and value. The token needs "Can read conversions" |
-| `reports($site)` | The months that have a report |
+| `reports($site)` | The months that have a report, newest first, [with a link to each](#link-to-a-monthly-report) |
 | `report($site, '2026-11')` | One month's figures |
 | `status()` | What the token can read, and until when |
 
 `$site` is the site's number from `sites()`. `$params` are the ones in [PerfWatch's API guide](https://github.com/getperfwatch/perfwatch/blob/main/docs/api.md), which also explains every figure. Without a `range` you get the last 7 days.
+
+## Link to a monthly report
+
+Each month has a `dashboard_url`, which opens that report in PerfWatch:
+
+```blade
+@foreach (PerfWatch::reports(3)['months'] as $month)
+    @isset($month['dashboard_url'])
+        <a href="{{ $month['dashboard_url'] }}">{{ $month['label'] }}</a>
+    @endisset
+@endforeach
+```
+
+The links need PerfWatch 1.9.1 or later. They only work for people with a PerfWatch login, so they suit your staff. For clients without one, show the figures from `report()` on your own page.
 
 ## Results
 

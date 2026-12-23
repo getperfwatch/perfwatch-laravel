@@ -4,6 +4,7 @@ import type { ChartData, Failure, Health, Message, Metric, Option, Theme } from 
 
 type Row = { label: string; views: string; value: string; rating: string; rating_label: string };
 type Release = { name: string; at: string | null; verdict: string; verdict_label: string };
+type Report = { label: string; url: string };
 type Page = {
     name: string | null;
     origin: string;
@@ -23,6 +24,7 @@ type Page = {
     dashboard_url: string | null;
     detail: { error: Failure | null; chart?: ChartData | null; rows?: Row[]; rows_left_out?: number } | null;
     releases: { error: Failure | null; rows?: Release[] } | null;
+    reports: { error: Failure | null; rows?: Report[] } | null;
     error: Failure | null;
     stale: boolean;
     updated: string | null;
@@ -81,6 +83,7 @@ export default function Site({ page, theme, url, sites_url }: Props) {
     const name = page.name || 'Website performance';
     const choose = (change: Record<string, string>) => show(url, { range: page.range, metric: page.metric, device: page.device, ...change });
     const releases = page.releases?.rows ?? [];
+    const reports = page.reports?.rows ?? [];
 
     return (
         <Shell theme={theme}>
@@ -155,6 +158,27 @@ export default function Site({ page, theme, url, sites_url }: Props) {
                                     </li>
                                 ))}
                             </ul>
+                        </section>
+                    )}
+                    {(page.reports?.error || reports.length > 0) && (
+                        <section className="pw-card">
+                            <h2>Monthly reports</h2>
+                            {page.reports?.error ? (
+                                <Problem error={page.reports.error} />
+                            ) : (
+                                <>
+                                    <p className="pw-muted">These open in PerfWatch, so you need a login there.</p>
+                                    <ul className="pw-tiles">
+                                        {reports.map((report) => (
+                                            <li key={report.url}>
+                                                <a href={report.url} target="_blank" rel="noopener noreferrer">
+                                                    {report.label}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </>
+                            )}
                         </section>
                     )}
                     <Updated stale={page.stale} updated={page.updated} />

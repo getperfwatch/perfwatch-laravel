@@ -86,7 +86,7 @@ class LivewireTest extends TestCase
     public function test_hostile_text_and_the_token_stay_out(): void
     {
         $answers = [];
-        foreach (['/sites', '/sites/2', '/sites/2/metrics/lcp', '/sites/2/releases'] as $path) {
+        foreach (['/sites', '/sites/2', '/sites/2/metrics/lcp', '/sites/2/releases', '/sites/2/reports'] as $path) {
             $answers[$path] = self::poison(FakeFigures::for($path, ['by' => 'page_type']));
         }
         PerfWatch::fake($answers);

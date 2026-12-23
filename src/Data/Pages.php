@@ -108,7 +108,7 @@ final class Pages
             'name' => null, 'origin' => '', 'views' => '–', 'too_few_views' => false,
             'assessment' => 'not_enough_data', 'assessment_label' => Format::assessmentLabel(null),
             'metrics' => [], 'health' => self::health([]), 'insights' => [], 'notices' => [],
-            'dashboard_url' => null, 'detail' => null, 'releases' => null,
+            'dashboard_url' => null, 'detail' => null, 'releases' => null, 'reports' => null,
             'error' => null, 'stale' => false, 'updated' => null,
         ];
 
@@ -121,6 +121,7 @@ final class Pages
 
         $detail = $this->part(fn () => $client->metric($site, $metric, $params + ['by' => 'page_type']));
         $releases = $this->part(fn () => $client->releases($site));
+        $reports = $this->part(fn () => $client->reports($site));
 
         return [
             'name' => Format::text($overview->get('site.name')),
@@ -136,7 +137,8 @@ final class Pages
             'dashboard_url' => Format::link($overview['dashboard_url']),
             'detail' => $detail instanceof Result ? self::detail($metric, $detail) : ['error' => $detail],
             'releases' => $releases instanceof Result ? self::releases($releases) : ['error' => $releases],
-            'stale' => $overview->stale || ($detail instanceof Result && $detail->stale) || ($releases instanceof Result && $releases->stale),
+            'reports' => $reports instanceof Result ? self::reports($reports) : ['error' => $reports],
+            'stale' => $overview->stale || ($detail instanceof Result && $detail->stale) || ($releases instanceof Result && $releases->stale) || ($reports instanceof Result && $reports->stale),
             'updated' => Format::time($overview->generatedAt?->toIso8601String()),
         ] + $page;
     }
@@ -313,6 +315,25 @@ final class Pages
         }
 
         return ['error' => null, 'rows' => $rows];
+    }
+
+    /**
+     * Links to the last year of monthly reports, newest first. PerfWatch before 1.9.1 gives no links, so there are no rows.
+     *
+     * @return array<string, mixed>
+     */
+    private static function reports(Result $result): array
+    {
+        $rows = [];
+        foreach (self::rows($result['months']) as $row) {
+            $url = Format::link($row['dashboard_url'] ?? null);
+            $label = Format::text($row['label'] ?? null) ?: Format::text($row['month'] ?? null);
+            if ($url !== null && $label !== '') {
+                $rows[] = ['label' => $label, 'url' => $url];
+            }
+        }
+
+        return ['error' => null, 'rows' => array_slice($rows, 0, 12)];
     }
 
     /** @return list<array<string, mixed>> */
