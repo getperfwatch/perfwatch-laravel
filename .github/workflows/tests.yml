@@ -32,6 +32,9 @@ jobs:
         with: { persist-credentials: false }
       - uses: shivammathur/setup-php@v2
         with: { php-version: '${{ matrix.php }}', extensions: intl, coverage: none, tools: 'composer:v2' }
+      # Filament needs openspout 4, which has no fixed version yet. Only ignored here, and only this one warning:
+      # remove it once Filament accepts a fixed openspout. The package itself doesn't use openspout.
+      - run: composer config --global --json audit.ignore '{"PKSA-fzw3-cjhk-3239":"Filament needs openspout 4"}'
       - run: composer require --dev --no-update --no-interaction ${{ matrix.with }}
       - run: composer update --prefer-dist --prefer-stable --no-interaction ${{ matrix.flags }}
       - run: vendor/bin/phpunit
@@ -46,6 +49,8 @@ jobs:
         with: { php-version: '8.4', extensions: intl, coverage: none, tools: 'composer:v2' }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
+      # See the same step above.
+      - run: composer config --global --json audit.ignore '{"PKSA-fzw3-cjhk-3239":"Filament needs openspout 4"}'
       - run: composer update --prefer-dist --no-interaction
       - run: composer validate --strict
       - run: composer lint
